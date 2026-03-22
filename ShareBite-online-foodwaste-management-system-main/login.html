@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShareBite - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="overlay">
+        <div class="login-box">
+            <h2 class="app-title">ShareBite</h2>
+            <p class="tagline">Reduce Food Waste • Feed Lives</p>
+
+            <p id="error-message" style="display:none; color: #e74c3c; font-size: 14px; text-align: center; font-weight: 600; margin-bottom: 15px; min-height: 20px;">
+            </p>
+
+            <form action="/foodwaste/LoginServlet" method="POST">
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="password" name="password" placeholder="Password" required>
+                
+                <select name="role" required>
+                    <option value="" disabled selected>Select Your Role</option>
+                    <option value="donor">Donor</option>
+                    <option value="ngo">NGO</option>
+                </select>
+                
+                <input type="submit" value="Login Now">
+                <p class="footer-text" style="margin-top: 15px; text-align: center;">
+                    Don't have an account? <a href="signup.html" style="color: #27ae60; text-decoration: none; font-weight: bold;">Create Account</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const errorDisplay = document.getElementById('error-message');
+
+        if (params.has('error')) {
+            const errorType = params.get('error');
+            let text = "";
+
+            // Error type ni batti message set chesthunnam
+            if (errorType === 'invalid_password') {
+                text = "❌ Incorrect Password! Please try again.";
+            } else if (errorType === 'invalid_role') {
+                text = "⚠️ Role Mismatch! Select your correct role.";
+            } else if (errorType === 'user_not_found') {
+                text = "🔍 Email not registered. Please Signup.";
+            } else if (errorType === 'invalid') {
+                text = "❌ Invalid Email or Password!";
+            }
+
+            if (text !== "") {
+                errorDisplay.innerHTML = text;
+                errorDisplay.style.display = 'block';
+                errorDisplay.style.opacity = "1";
+
+                // 3.5 seconds tharvatha melliga fade-out cheyadaniki
+                setTimeout(() => {
+                    errorDisplay.style.transition = "opacity 0.8s ease";
+                    errorDisplay.style.opacity = "0";
+                    
+                    setTimeout(() => {
+                        errorDisplay.style.display = 'none';
+                    }, 800);
+                }, 3500);
+            }
+
+            // URL ni clean chesthundhi (Refresh chesthe malli error raakunda)
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
+</body>
+</html>

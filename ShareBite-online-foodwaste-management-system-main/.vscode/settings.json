@@ -1,0 +1,10 @@
+{
+    "java.project.sourcePaths": [
+        "."
+    ],
+    "java.project.referencedLibraries": [
+        "c:\\Users\\balla\\Desktop\\java\\mysql-connector-j-9.6.0.jar",
+        "WEB-INF/lib/mysql-connector-j-9.6.0.jar",
+        "WEB-INF/lib/servlet-api.jar"
+    ]
+}

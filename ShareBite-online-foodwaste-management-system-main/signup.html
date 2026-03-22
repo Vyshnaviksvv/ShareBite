@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ShareBite - Join Us</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="overlay">
+        <div class="login-box">
+            <h2 class="app-title">ShareBite</h2>
+            <p class="tagline">Join our mission to reduce food waste</p>
+            
+            <form action="/foodwaste/SignupServlet" method="POST">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="password" name="password" placeholder="Create Password" required>
+                
+                <select name="role" required>
+                    <option value="" disabled selected>Select Your Role</option>
+                    <option value="donor">Donor (Restaurant/Individual)</option>
+                    <option value="ngo">NGO (Charity/Receiver)</option>
+                </select>
+                
+                <input type="submit" value="Create Account">
+            </form>
+            
+            <p class="footer-text">Already have an account? <a href="login.html">Login here</a></p>
+        </div>
+    </div>
+</body>
+</html>
